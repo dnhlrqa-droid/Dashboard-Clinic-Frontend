@@ -17,34 +17,13 @@ import { PageSkeletonLoader } from "../components/Loading";
 
 
 
-
-export function PasswordCell({ password }: { password: string }) {
-  const [revealed, setRevealed] = useState(false);
-
-  return (
-    <div className="flex items-center gap-2 font-mono text-md text-slate-600">
-      <span className="min-w-[9ch] tracking-wide">
-        {revealed ? password : "•".repeat(Math.min(password.length, 10))}
-      </span>
-      <button
-        type="button"
-        onClick={() => setRevealed((r) => !r)}
-        className="text-slate-400 hover:text-slate-700 transition-colors duration-150 cursor-pointer"
-        aria-label={revealed ? "Hide password" : "Show password"}
-      >
-        <FontAwesomeIcon className="text-xs" icon={revealed ? faEyeSlash : faEye} />
-      </button>
-    </div>
-  );
-};
-
 const columns: Column<employee>[] = [
   {key: "name", header: "Name", render: (emp) => (
      <div className="flex items-center gap-3">
         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-sm font-semibold text-blue-500">
            {getInitials(emp.name)}
         </div>
-      <span className="font-medium text-slate-800">{emp.name}</span>
+      <span className="font-medium text-slate-800 dark:text-gray-50">{emp.name}</span>
     </div>
   )},
   {key: "email", header: "Email", render: (emp) => (
@@ -406,19 +385,19 @@ export default function Doctors() {
                               </div>
                         </form>
       </Modal>
-      <div className="min-h-full py-8 px-10 mt-11 animate-[fadeInUp_0.4s_ease-out_forwards]">
+      <div className="min-h-full py-15 px-10 animate-[fadeInUp_0.4s_ease-out_forwards] dark:bg-gray-800 dark:text-gray-50">
 
         <div
           className="flex flex-col gap-1"
           style={{ animationDelay: "0ms" }}
         >
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-800/20 text-blue-700 shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-800/20 text-blue-500 shadow-sm dark:bg-gray-100">
               <FontAwesomeIcon className="text-xl" icon={faUserDoctor} />
             </div>
             <div>
-              <h1 className="text-xl font-semibold text-slate-900">Employees</h1>
-              <p className="text-md text-slate-500">Add, review, and manage clinic staff accounts</p>
+              <h1 className="text-xl font-semibold">Employees</h1>
+              <p className="text-md">Add, review, and manage clinic staff accounts</p>
             </div>
           </div>
         </div>

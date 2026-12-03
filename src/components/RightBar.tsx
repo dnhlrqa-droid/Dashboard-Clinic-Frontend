@@ -37,7 +37,7 @@ export function RightBar({isOpen, onCloas, id}: RightBarProps) {
          return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
-   async function handleGeneratePDF(action: string, patient = "ali") {
+   async function handleGeneratePDF(action: string, patient = "") {
     const element = inviceRef.current;
     if(!element)return;
 

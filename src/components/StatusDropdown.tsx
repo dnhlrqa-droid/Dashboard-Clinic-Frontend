@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import { useToggleAppointmentAPIMutation } from "../store/Appointment.Store";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
-import { ALLOWED_TRANSITIONS, MESSAGES, STATUS_LABEL, STATUS_STYLES } from "../utils/constants";
+import { ALLOWED_TRANSITIONS, MESSAGES, STATUS_LABEL, STATUS_STYLES, STATUS_STYLES_BUTTON } from "../utils/constants";
 import type { AppointmentStatus, AppointmentStatusDropdownProps } from "../types/Types";
 import { errorCatch } from "../utils/errorHelpers";
 
@@ -71,9 +71,9 @@ export  function AppointmentStatusDropdown({
               key={statusOption}
               type="button"
               onClick={() => commitStatusChange(statusOption)}
-              className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-slate-700 transition-colors duration-100 hover:bg-slate-200
-               cursor-pointer
-              "
+              className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-slate-700 transition-colors duration-100 
+               cursor-pointer ${STATUS_STYLES_BUTTON[statusOption]}
+              `}
             >
               <span className={`h-2 w-2 rounded-full ${STATUS_STYLES[statusOption].split(" ")[0]}`} />
               {STATUS_LABEL[statusOption]}

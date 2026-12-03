@@ -52,7 +52,7 @@ export const MESSAGES = {
 // ==================== colors ====================
 export const COLORS = {
   PRIMARY: 'text-blue-700 bg-blue-300/20 rounded-md p-1',
-  GREEN: 'text-green-700 bg-green-300/20 rounded-md p-1',
+  GREEN: 'text-green-500 bg-green-300/10 rounded-md p-1',
   DARK: 'text-gray-900 bg-gray-300/20 rounded-md p-1',
 } as const;
 
@@ -127,6 +127,13 @@ export const STATUS_STYLES: Record<AppointmentStatus, string> = {
   Completed: "bg-emerald-100 text-emerald-700 ring-1 ring-inset ring-emerald-200",
   Cancelled: "bg-rose-100 text-rose-600 ring-1 ring-inset ring-rose-200",
   "no-show": "bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-300",
+};
+
+export const STATUS_STYLES_BUTTON: Record<AppointmentStatus, string> = {
+  Pending: "hover:bg-amber-600",
+  Completed: "hover:bg-green-400",
+  Cancelled: "hover:bg-rose-400",
+  "no-show": "hover:bg-gray-400",
 };
 
 
