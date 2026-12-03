@@ -58,29 +58,31 @@ export default function Dashboard() {
 if(!user)return;
     return (
         <>
-          <div className="min-h-full py-8 px-10 mt-11 animate-[fadeInUp_0.4s_ease-out_forwards]">
+          <div className="min-h-full py-22 px-10 animate-[fadeInUp_0.4s_ease-out_forwards] dark:text-white dark:bg-gray-800
+           text-gray-800 bg-gray-50
+          ">
             {!analytics ?
                <Loading />
               :
               <>
               <div>
-                  <span className="bg-blue-700/10 rounded-md p-1 text-3xl">
-                    <FontAwesomeIcon className="text-blue-700/90" icon={faChartLine} />
+                  <span className="bg-blue-700/10 rounded-md p-1 text-3xl dark:bg-gray-100">
+                    <FontAwesomeIcon className="text-blue-500" icon={faChartLine} />
                   </span>
-                  <div>
-                    <h2 className="text-3xl text-gray-900 font-bold"> Good morning, Dr.
-                      <span className="text-blue-700/90 ml-1"> {user?.user.name.charAt(0).toUpperCase() + user?.user.name.slice(1)}</span>
+                  <div className="mt-2">
+                    <h2 className="text-3xl  font-bold"> Good morning, Dr.
+                      <span className="text-blue-500 ml-1"> {user?.user.name.charAt(0).toUpperCase() + user?.user.name.slice(1)}</span>
                     </h2>
-                    <p className="text-lg text-gray-700 font-semibold">Here's what's happening at your clinic.</p>
+                    <p className="text-lg  font-semibold">Here's what's happening at your clinic.</p>
                   </div>
               </div>
               <div>
                   <div className="my-6 ">
                       <div className=" flex  items-center justify-between w-[32%]">
-                          <div className="mb-2 shadow shadow-gray-700/40 rounded-md w-50 flex items-center justify-around py-1">
+                          <div className="mb-2 shadow shadow-gray-700/40 rounded-md w-50 flex items-center justify-around py-1 dark:shadow-white">
                             <button onClick={() => {setSelect({year: 0, month: 0, day: 0}); setDateRange('');}}
-                              className="bg-gray-700/90 text-gray-100 font-semibold rounded-md px-2 cursor-pointer transition-all duration-200
-                            hover:bg-gray-700/70 active:scale-90
+                              className="bg-gray-700/50  font-semibold rounded-md px-2 cursor-pointer transition-all duration-200
+                            hover:bg-gray-700/70 active:scale-90 dark:hover:bg-gray-500 
                             ">Restart</button>
                             <div>
                               {select.year != 0 && select.month != 0 && select.day != 0 ? 
@@ -96,26 +98,26 @@ if(!user)return;
                          </div>
                          <div className="mb-2 flex items-center justify-between">
                             <button onClick={() => setDateRange("today")}
-                             className={`shadow shadow-gray-700/60 rounded-md p-1 cursor-pointer transition-all duration-100
+                             className={`shadow shadow-gray-700/60 dark:shadow-white rounded-md p-1 cursor-pointer transition-all duration-100
                             hover:bg-gray-300 active:scale-90 mx-2 ${dateRange === "today" ? "bg-gray-300" : "" }
-                            `}>today</button>
+                             dark:hover:text-gray-800`}>today</button>
                             <button onClick={() => setDateRange("yesterday")} 
-                            className={`shadow shadow-gray-700/60 rounded-md p-1 cursor-pointer transition-all duration-100
+                            className={`shadow shadow-gray-700/60 dark:shadow-white rounded-md p-1 cursor-pointer transition-all duration-100
                             hover:bg-gray-300 active:scale-90 mx-2 ${dateRange === "yesterday" ? "bg-gray-300" : "" }
-                            `}>yesterday</button>
+                             dark:hover:text-gray-800`}>yesterday</button>
                             <button onClick={() => setDateRange("week")} 
-                            className={`shadow shadow-gray-700/60 rounded-md p-1 cursor-pointer transition-all duration-100
+                            className={`shadow shadow-gray-700/60 dark:shadow-white rounded-md p-1 cursor-pointer transition-all duration-100
                             hover:bg-gray-300 active:scale-90 mx-2 ${dateRange === "week" ? "bg-gray-300" : "" }
-                            `}>week</button>
+                             dark:hover:text-gray-800`}>week</button>
                           </div>
                      </div>
                       <div ref={selectRef} className="w-[20%] flex items-center space-x-6 ">
                         <div className="relative">
-                            <button onClick={() => setOpenSelect("year")} className="text-gray-800 font-semibold cursor-pointer shadow shadow-gray-700/50 rounded-md transition-all
-                             duration-100 hover:bg-gray-300 py-1 px-2 active:scale-90
+                            <button onClick={() => setOpenSelect("year")} className=" font-semibold cursor-pointer shadow shadow-gray-700/50 rounded-md transition-all
+                             duration-100 hover:bg-gray-300 py-1 px-2 active:scale-90 dark:shadow-white
                             ">Year</button>
                            <ul onClick={() => setOpenSelect("")} className={`shadow shadow-gray-700/50 rounded-md  absolute top-10 -left-2 overflow-y-scroll z-50 bg-gray-50
-                              transform transition-all duration-150 ${openSelect === "year" ? "max-h-10" : "h-0"}
+                              transform transition-all duration-150 ${openSelect === "year" ? "max-h-10" : "h-0"} dark:text-gray-800
                              `}>
                               {getAvailableYears().years.map((y, indx) => (
                                 <li key={indx} onClick={() => setSelect({...select, year: y})} className="p-1 transition-all duration-100 cursor-pointer
@@ -124,11 +126,11 @@ if(!user)return;
                           </ul>
                         </div>
                         <div className="relative">
-                            <button onClick={() => setOpenSelect("month")} className="text-gray-800 font-semibold cursor-pointer shadow shadow-gray-700/50 rounded-md transition-all
-                             duration-100 hover:bg-gray-300 py-1 px-2 active:scale-90
+                            <button onClick={() => setOpenSelect("month")} className=" font-semibold cursor-pointer shadow shadow-gray-700/50 rounded-md transition-all
+                             duration-100 hover:bg-gray-300 py-1 px-2 active:scale-90 dark:shadow-white
                             ">Month</button>
                            <ul onClick={() => setOpenSelect("")} className={`shadow shadow-gray-700/50 rounded-md  absolute top-10 left-0 overflow-y-scroll  z-50 bg-gray-50
-                             transition-all duration-150  ${openSelect === "month" ? "max-h-40" : "h-0"}
+                             transition-all duration-150  ${openSelect === "month" ? "max-h-40" : "h-0"} dark:text-gray-800
                             `}>
                            {getAvailableYears().month.map((m, indx) => (
                                 <li key={indx} onClick={() => setSelect({...select, month: m})} className="p-1 transition-all duration-100 cursor-pointer
@@ -137,10 +139,10 @@ if(!user)return;
                           </ul>
                         </div>
                         <div className="relative">
-                            <button onClick={() => setOpenSelect("day")} className="text-gray-800 font-semibold cursor-pointer shadow shadow-gray-700/50 rounded-md transition-all
-                             duration-100 hover:bg-gray-300 py-1 px-2 active:scale-90 
+                            <button onClick={() => setOpenSelect("day")} className=" font-semibold cursor-pointer shadow shadow-gray-700/50 rounded-md transition-all
+                             duration-100 hover:bg-gray-300 py-1 px-2 active:scale-90 dark:shadow-white
                             ">Day</button>
-                           <ul onClick={() => setOpenSelect("")} className={`shadow shadow-gray-700/50 rounded-md  absolute top-10 left-0  z-50 bg-gray-50 overflow-y-scroll 
+                           <ul onClick={() => setOpenSelect("")} className={`shadow shadow-gray-700/50 rounded-md dark:text-gray-800 absolute top-10 left-0  z-50 bg-gray-50 overflow-y-scroll 
                               transition-all duration-150  ${openSelect === "day" ? "max-h-40" : "h-0"}
                             `}>
                              {Day.map((d, indx) => (

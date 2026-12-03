@@ -19,7 +19,7 @@ import { PageSkeletonLoader } from "../components/Loading";
 const columns: Column<InvoicesData>[] = [
    {key: "patientCode", header: "ID", render: (invoice) => (
     <>
-      <span className="pl-2 py-3 font-semibold text-gray-700/70">{invoice.patientId.patientCode}</span>
+      <span className="pl-2 py-3 font-semibold">{invoice.patientId.patientCode}</span>
     </>
    )},
    {key: "name", header: "Name", render: (invoice) => (
@@ -32,18 +32,21 @@ const columns: Column<InvoicesData>[] = [
     </>
    )},
    {key: "service", header: "Service", render: (invoice) => (
-    <>
-      <span className="pl-2 py-3 font-semibold text-gray-700/70">{invoice.appointmentId.plannedProcedure}</span>
+    <>{invoice.appointmentId ?
+      <span className="pl-2 py-3 font-semibold">{invoice.appointmentId.plannedProcedure}</span>
+      :
+      <span className="pl-2 py-1 px-1.5 font-semibold text-gray-700 bg-gray-200 rounded-md">No things</span>
+    }
     </>
    )},
    {key: "date", header: "Date", render: (invoice) => (
     <>
-      <span className="pl-2 py-3 font-semibold text-gray-700/70">{format(invoice.createdAt, "yyyy-MM-dd")}</span>
+      <span className="pl-2 py-3 font-semibold">{format(invoice.createdAt, "yyyy-MM-dd")}</span>
     </>
    )},
    {key: "amount", header: "Amount", render: (invoice) => (
     <>
-      <div className="pl-2 py-3 font-bold text-green-700/80 ">
+      <div className="pl-2 py-3 font-bold text-green-600">
             <span className="bg-green-600/10 rounded-full py-1 px-1.5">{invoice.totalAmount}$</span>
       </div>
     </>
@@ -210,13 +213,13 @@ export function InvoicesPage() {
               </form>
            </Modal>
 
-          <div className="min-h-full px-6 py-8  mt-11 animate-[fadeInUp_0.35s_ease-out_forwards]">
+          <div className="min-h-full px-6 py-15 animate-[fadeInUp_0.35s_ease-out_forwards] dark:bg-gray-800 dark:text-gray-50">
                <div className="flex items-center  px-5">
                 <div className="bg-blue-800/20 text-blue-700 p-2 rounded-md">
                      <FontAwesomeIcon className="text-2xl" icon={faCreditCard} />
                </div>
                 <div className="ml-2">
-                   <h1 className="text-2xl text-gray-800 font-semibold">Billing</h1>
+                   <h1 className="text-2xl font-semibold">Billing</h1>
                     <p className="text-lg">Track invoices, payments, and outstanding balances.</p>
                 </div>
                </div>
@@ -263,41 +266,47 @@ export function InvoicesPage() {
                                           </div>
                                       </div> 
                 <div className="flex items-center justify-center">
-                    <div className="w-[95%] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm max-h-150 overflow-y-scroll ">
+                    <div className="w-[95%] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm max-h-150 overflow-y-scroll 
+                    dark:bg-gray-800 dark:text-gray-50">
                             <div className="flex items-center justify-between p-4">
                                     <div className=" flex items-center space-x-10">
                                         <button disabled={page === 1} onClick={() => handleBackPage()}
                                         title="back" 
                                             className={`text-gray-800 text-3xl  hover:text-gray-600 active:scale-90 transition-all
-                                            duration-100 ${page > 1 ? " opacity-100 cursor-pointer" : " opacity-50 cursor-not-allowed"}`}>
+                                            duration-100 ${page > 1 ? " opacity-100 cursor-pointer" : " opacity-50 cursor-not-allowed"}
+                                            dark:bg-gray-800 dark:text-gray-50`}>
                                         <FontAwesomeIcon icon={faCircleChevronLeft} />
                                         </button>
                                         <button disabled={isLastPage} onClick={() => handleNextPage()}
                                         title="next" className={`text-gray-800 text-3xl hover:text-gray-600 active:scale-90 transition-all
                                             duration-100 ${!isLastPage ?
-                                            "opacity-100 cursor-pointer" : "opacity-50 cursor-not-allowed"}`}>
+                                            "opacity-100 cursor-pointer" : "opacity-50 cursor-not-allowed"} dark:bg-gray-800 dark:text-gray-50`}>
                                         <FontAwesomeIcon icon={faCircleChevronRight} />
                                         </button>
                                     </div>
                                 <div className=" flex items-center justify-around rounded-md shadow-sm shadow-gray-500 py-.5 px-2 w-[35%]">
                                             <button onClick={() => setToggleButtonColor("")}
-                                            className={`text-md text-blue-700 ${toggleButtonColor === "" ? "bg-blue-800/30" : ""} rounded-md
-                                            py-1 px-5 my-1 cursor-pointer font-semibold hover:bg-blue-800/30 transition-all duration-100 active:scale-90`}>
+                                            className={`text-md text-blue-700 dark:text-gray-50 ${toggleButtonColor === "" ? "bg-blue-800/30" : ""} rounded-md
+                                            py-1 px-5 my-1 cursor-pointer font-semibold hover:bg-blue-800/30 transition-all duration-100 active:scale-90
+                                            dark:shadow dark:shadow-gray-50`}>
                                                 All
                                             </button>
                                             <button onClick={() => setToggleButtonColor("Paid")}
-                                            className={`text-md text-blue-700 ${toggleButtonColor === "Paid" ? "bg-blue-800/30" : ""} rounded-md
-                                            py-1 px-5 my-1 cursor-pointer font-semibold hover:bg-blue-800/30  transition-all duration-100 active:scale-90`}>
+                                            className={`text-md text-blue-700 dark:text-gray-50 ${toggleButtonColor === "Paid" ? "bg-blue-800/30" : ""} rounded-md
+                                            py-1 px-5 my-1 cursor-pointer font-semibold hover:bg-blue-800/30  transition-all duration-100 active:scale-90
+                                            dark:shadow dark:shadow-gray-50`}>
                                                 Paid
                                             </button>
                                             <button onClick={() => setToggleButtonColor("Partially Paid")}
-                                            className={`text-md text-blue-700 ${toggleButtonColor === "Partially Paid" ? "bg-blue-800/30" : ""} rounded-md
-                                            py-1 px-5 my-1 cursor-pointer font-semibold hover:bg-blue-800/30  transition-all duration-100 active:scale-90`}>
+                                            className={`text-md text-blue-700 dark:text-gray-50 ${toggleButtonColor === "Partially Paid" ? "bg-blue-800/30" : ""} rounded-md
+                                            py-1 px-5 my-1 cursor-pointer font-semibold hover:bg-blue-800/30  transition-all duration-100 active:scale-90
+                                            dark:shadow dark:shadow-gray-50`}>
                                                 Partially Paid
                                             </button>
                                             <button onClick={() => setToggleButtonColor("Unpaid")}
-                                            className={`text-md text-blue-700 ${toggleButtonColor === "Unpaid" ? "bg-blue-800/30" : ""}
-                                            rounded-md py-1 px-5 my-1 cursor-pointer font-semibold hover:bg-blue-800/30  transition-all duration-100 active:scale-90`}>
+                                            className={`text-md text-blue-700 dark:text-gray-50 ${toggleButtonColor === "Unpaid" ? "bg-blue-800/30" : ""}
+                                            rounded-md py-1 px-5 my-1 cursor-pointer font-semibold hover:bg-blue-800/30  transition-all duration-100 active:scale-90
+                                            dark:shadow dark:shadow-gray-50`}>
                                                 Unpaid
                                             </button>
                                </div>
@@ -314,7 +323,7 @@ export function InvoicesPage() {
                                               className={` py-1 px-2 rounded-md z-50 font-semibold transition-all duration-100 active:scale-90
                                                   ${invoice.balance === 0 ?
                                                  "opacity-50 cursor-not-allowed text-green-700 bg-green-500/20 hover:bg-green-600/40" 
-                                                : "opacity-100 cursor-pointer text-blue-700 bg-blue-500/20 hover:bg-blue-600/40"
+                                                : "opacity-100 cursor-pointer text-blue-700 bg-blue-500/20 hover:bg-blue-600/40 dark:text-blue-100"
                                                }`}>
                                                 Pay 
                                                 {invoice.balance === 0 ?
@@ -324,8 +333,8 @@ export function InvoicesPage() {
                                                  }
                                             </button>
                                             <button title="Veiw ditails" onClick={() => handleOpenRightBar(invoice._id)}
-                                              className="text-blue-700 bg-blue-700/10 py-1 px-2 rounded-sm z-50 cursor-pointer transition-all duration-150 
-                                               active:scale-90 hover:bg-blue-700/50">
+                                              className="text-blue-700 bg-blue-500/20 py-1 px-2 rounded-sm z-50 cursor-pointer transition-all duration-150 
+                                               active:scale-90 hover:bg-blue-700/50 dark:text-blue-100">
                                                 <FontAwesomeIcon icon={faEye} />
                                             </button>
                                         </div>

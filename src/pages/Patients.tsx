@@ -9,10 +9,9 @@ import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { errorCatch } from "../utils/errorHelpers";
-import { COLORS, MESSAGES, ROLES } from "../utils/constants";
+import { COLORS, MESSAGES } from "../utils/constants";
 import type { createPatientProps, DataPatient } from "../types/Types";
 import SearchInput from "../components/Search";
-import { useGetEmployeeAPIQuery } from "../store/authStore";
 import { getConditionTags, getInitials } from "../utils/generators";
 import { format } from "date-fns";
 import { DataTable, type Column } from "../components/Table";
@@ -25,7 +24,7 @@ import { DataTable, type Column } from "../components/Table";
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700">
            {getInitials(patient.name)}
           </div>
-           <p className="text-sm font-medium text-gray-800">{patient.name}</p>
+           <p className="text-sm font-medium text-gray-800 dark:text-gray-50">{patient.name}</p>
       </div>
     )},
     { key: "phone", header: "Phone", render: (patient) => (
@@ -42,20 +41,22 @@ import { DataTable, type Column } from "../components/Table";
         </p>
       </>
     ) },
-    { key: "condition", header: "Gender", render: (patient) =>{
+    { key: "condition", header: "condition", render: (patient) =>{
           const conditionTags = getConditionTags(patient.medicalHistory);
           return (
             <>
                {conditionTags.length > 0 ? (
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap gap-1 w-25 items-center justify-center space-y-1">
                     {conditionTags.map((tag) => (
-                      <span key={tag} className="rounded-md bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-600 ring-1 ring-rose-100">
+                      <span key={tag} className="rounded-md bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-600 ring-1 ring-rose-300">
                         {tag}
                       </span>
                     ))}
                   </div>
                 ) : (
-                  <span className="text-xs text-gray-400">Nothing</span>
+                  <div className="flex items-center justify-center w-25 h-8 rounded-md bg-gray-200">
+                    <span className="text-xs text-gray-800 ">Nothing</span>
+                  </div>
                 )}
             </>
           )
@@ -63,7 +64,7 @@ import { DataTable, type Column } from "../components/Table";
     { key: "status", header: "Status", render: (patient) => (
       <>
         <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${
-          patient.isActive ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200' :
+          patient.isActive ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-200' :
           'bg-gray-500 text-gray-50 ring-1 ring-gray-200'
         }`}>
           {patient.isActive ? 'Active' : 'Inactive'}
@@ -88,7 +89,6 @@ export default function Patients() {
     const [updatePatientAPI, {isLoading: isLoadingUpdate}] = useUpdatePatientAPIMutation();
     const [toggleStatusAPI, {isLoading: toggleIsLoading}] = useToggleStatusAPIMutation();
 
-    const {data: employeesData} = useGetEmployeeAPIQuery();
 
     const patients = data?.data.patients || [];
     const isLastPage = page * 20 >= patients.length;
@@ -109,8 +109,7 @@ export default function Patients() {
     const [toggleButton, setToggleButton] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const [createPatient, setCreatePatient] = useState<createPatientProps>({
-      name: "" ,
-      doctor: "", 
+      name: "" , 
       phone: "", 
       gender: "", 
       patientCode: "",
@@ -129,7 +128,6 @@ export default function Patients() {
       setIsModalOpen(false);
       setCreatePatient({
               name: "" ,
-              doctor: "", 
               phone: "", 
               gender: "", 
               patientCode: "",
@@ -142,8 +140,7 @@ export default function Patients() {
 
   const handleCreatePatient = async () => {
 
-         if(createPatient.name === "" || createPatient.patientCode === "" || createPatient.phone === "" || createPatient.doctor === ""
-            || createPatient.gender === ""
+         if(createPatient.name === "" || createPatient.patientCode === "" || createPatient.phone === "" || createPatient.gender === ""
          ) {
            return toast.error(MESSAGES.ERROR_ENTER_INPUTS);
          };
@@ -155,7 +152,6 @@ export default function Patients() {
             setIsModalOpen(false);
             setCreatePatient({
               name: "" ,
-              doctor: "", 
               phone: "", 
               gender: "", 
               patientCode: "",
@@ -178,7 +174,6 @@ export default function Patients() {
        setCreatePatient({
          _id: updated._id,
          name: updated?.name,
-         doctor: updated?.doctor, 
          phone: updated?.phone, 
          gender: updated?.gender, 
          otherNotes: updated.medicalHistory.otherNotes, 
@@ -190,8 +185,7 @@ export default function Patients() {
   };
 
  const handleUpdatedPatient = async () => {
-    if(createPatient.name === "" || createPatient.patientCode === "" || createPatient.phone === "" || createPatient.doctor === ""
-       || createPatient.gender === "") {
+    if(createPatient.name === "" || createPatient.patientCode === "" || createPatient.phone === "" || createPatient.gender === "") {
           return toast.error(MESSAGES.ERROR_ENTER_INPUTS);
     };
      try {
@@ -201,7 +195,6 @@ export default function Patients() {
              setIsModalOpen(false);
              setCreatePatient({
                name: "",
-               doctor: "", 
                phone: "", 
                gender: "", 
                otherNotes: "", 
@@ -227,8 +220,6 @@ export default function Patients() {
    };
  //  ========================================================= //
 
-  
-  const employees = employeesData?.data || [];
 
     return (
       <>
@@ -247,7 +238,7 @@ export default function Patients() {
             footer={
                 <div className="flex items-center justify-end space-x-4 ">
                     <button type="button" onClick={handleCloseModal}
-                       className="text-md shadow-sm shadow-gray-600 text-gray-800  py-1.5 px-3 cursor-pointer hover:bg-gray-600 rounded-sm 
+                       className="text-md shadow-sm shadow-gray-600  py-1.5 px-3 cursor-pointer hover:bg-gray-600 rounded-sm 
                       hover:text-white
                     ">
                         Cancel
@@ -255,7 +246,7 @@ export default function Patients() {
                     {toggleButton ?
                           <button disabled={isLoadingCreate} onClick={() => handleCreatePatient()}
                                   type="button" className={` ${isLoadingCreate ? "opacity-50 cursor-not-allowed" : "cursor-pointer opacity-100"}
-                                  text-sm text-white bg-gray-800 py-1.5 px-3  hover:bg-gray-600 rounded-sm`}>
+                                  text-sm text-white bg-gray-800 py-1.5 px-3  hover:bg-gray-600 rounded-sm shadow-sm shadow-gray-600`}>
                                   {isLoadingCreate ? 
                                   <span><FontAwesomeIcon icon={faSpinner} spin /> create...</span>
                                   :
@@ -293,10 +284,10 @@ export default function Patients() {
                                 <select value={createPatient?.gender} 
                                 onChange={(e) => setCreatePatient({ ...createPatient, gender: e.target.value })}
                                   className="p-2 rounded-sm shadow-sm shadow-gray-600 w-full "
-                                   name="doctor" id="doctor">
-                                   <option value="">gender?</option>
-                                   <option value="Male">Male</option>
-                                   <option value="Female">Female</option>
+                                   name="gender" id="gender">
+                                   <option className="dark:text-gray-800" value="">gender?</option>
+                                   <option className="dark:text-gray-800" value="Male">Male</option>
+                                   <option className="dark:text-gray-800" value="Female">Female</option>
                                 </select>
                            </label>
                             {!toggleButton ? "" :
@@ -318,18 +309,6 @@ export default function Patients() {
                             </label>
                        </div>
                        <div className="mb-4 flex items-center space-x-4">
-                           <label className="flex flex-col w-[40%]"
-                             htmlFor="doctor">
-                               Doctors
-                                    <select value={createPatient?.doctor} 
-                                       onChange={(e) => setCreatePatient({ ...createPatient, doctor: e.target.value })}
-                                       name="doctor" id="doctor" className="p-2 rounded-sm shadow-sm shadow-gray-600 w-full ">
-                                        <option  value="">doctor?</option>
-                                        {employees.filter((em) => em.role === ROLES.DOCTOR).map((e) => (
-                                          <option key={e._id} value={e.name}>Dr. {e.name}</option>
-                                        ))}
-                                    </select>
-                             </label>
                             <div className=" w-[60%] grid grid-cols-2 ">
                                 <label className="flex items-center justify-center " htmlFor="Diabetes">
                                     Diabetes
@@ -367,18 +346,18 @@ export default function Patients() {
               </Modal>
              
         
-          <div className=" min-h-full px-6 py-8  mt-11 animate-[fadeInUp_0.35s_ease-out_forwards]">
+          <div className=" min-h-full px-6 py-15 animate-[fadeInUp_0.35s_ease-out_forwards] dark:bg-gray-800 dark:text-gray-50">
                 <div
                     className="flex flex-col gap-1 opacity-0 animate-[fadeInUp_0.4s_ease-out_forwards]"
                           style={{ animationDelay: "0ms" }}
                         >
                           <div className="flex items-center gap-3">
-                              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-800/30 text-blue-700 shadow-sm">
+                              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-800/30 text-blue-500 shadow-sm">
                                 <FontAwesomeIcon className="text-xl" icon={faUserDoctor} />
                               </div>
                               <div>
-                                <h1 className="text-xl font-semibold text-slate-900">Patients</h1>
-                                <p className="text-md text-slate-500">Adding, reviewing, and managing clinic patient data.</p>
+                                <h1 className="text-xl font-semibold">Patients</h1>
+                                <p className="text-md">Adding, reviewing, and managing clinic patient data.</p>
                               </div>
                           </div>
                 </div>
@@ -394,7 +373,7 @@ export default function Patients() {
 
                    {isError ? 
                                   <div>
-                                     <div  className="px-4 py-10 text-center text-gray-700">
+                                     <div  className="px-4 py-10 text-center">
                                          <h1 className="text-2xl">Network Error</h1>
                                          <p className="text-lg">Make sure you are connected for the network.</p>
                                          <button onClick={() => refetch()}
@@ -409,10 +388,8 @@ export default function Patients() {
                                   :
                                   <>
                                    { isLoading   ?
-                                        <div>
                                           <div >
                                               <PageSkeletonLoader />
-                                          </div>
                                         </div>
                                       :
                                       <>
@@ -423,9 +400,9 @@ export default function Patients() {
                                                           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
                                                             <FontAwesomeIcon className="text-lg " icon={faUserGroup} />
                                                           </div>
-                                                          <div>
-                                                            <p className="text-xs font-medium uppercase tracking-wide text-slate-400">All Patients</p>
-                                                            <p className="text-2xl font-semibold text-slate-900">
+                                                          <div className="dark:text-gray-800">
+                                                            <p className="text-xs font-medium uppercase tracking-wide">All Patients</p>
+                                                            <p className="text-2xl font-semibold">
                                                               {data?.data.patients.length}
                                                               <span className="ml-2 align-middle text-xs font-normal text-emerald-600">
                                                                 <FontAwesomeIcon className="text-[6px] align-middle mr-1" icon={faCircle} />
@@ -465,7 +442,7 @@ export default function Patients() {
                                           <div className="flex items-center justify-end gap-2">
                                              <button onClick={() => handleOpenModalUpdatePatient(patient._id)}
                                                className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors
-                                                hover:bg-blue-700/50 text-blue-600 cursor-pointer bg-blue-700/20" title="edit">
+                                                hover:bg-blue-700/50 text-blue-600 cursor-pointer bg-blue-700/20 dark:text-blue-50" title="edit">
                                                <FontAwesomeIcon icon={faPen} className="text-sm" />
                                             </button>
                                              <button disabled={toggleIsLoading} onClick={() => handleToggleStatus(patient._id)}

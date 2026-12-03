@@ -71,7 +71,6 @@ export type PatientProps = {
 export interface createPatientProps {
     _id?: string,
    name: string ,
-   doctor: string ,
    phone: string, 
    gender: string, 
    patientCode?: string,

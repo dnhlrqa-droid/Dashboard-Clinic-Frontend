@@ -24,18 +24,17 @@ const columns: Column<MedicalRecord>[] = [
     </>
   )},
   {key: "name", header: 'Name', render: (record) => (
-    <>
-       <div className="px-3 py-2 text-md font-semibold flex items-center space-x-1">
+      <div className="px-3 py-2 text-md font-semibold flex items-center space-x-1">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700">
                 {getInitials(record.patientId.name)}
            </div>
           <span>{record.patientId.name}</span>
       </div>
-    </>
+
   )},
   {key: "gender", header: 'Gender', render: (record) => (
     <>
-        <span className={`text-gray-800 p-1 rounded-xl ${record.patientId.gender === "Male" ?
+        <span className={`p-1 rounded-xl ${record.patientId.gender === "Male" ?
              "bg-blue-500/40" : "bg-pink-500/40"}`}>
              {record.patientId.gender}
         </span>
@@ -50,7 +49,7 @@ const columns: Column<MedicalRecord>[] = [
     <>
     {record.teethTreated.map((tooth, index) => (
         <div key={index} className="px-3 py-2 text-md font-semibold">
-            <span className="text-gray-600 p-1 rounded-xl">{tooth.procedure}</span>
+            <span className=" p-1 rounded-xl">{tooth.procedure}</span>
         </div>
     ))}
     </>
@@ -60,15 +59,15 @@ const columns: Column<MedicalRecord>[] = [
     <>
     {record.teethTreated.map((tooth, index) => (
         <div key={index} className="px-3 py-2 text-md font-semibold ml-10">
-            <span className=" text-gray-600 p-1.5 rounded-xl">{tooth.newToothCondition}</span>
+            <span className="p-1.5 rounded-xl">{tooth.newToothCondition}</span>
         </div>
     ))}
     </>
   )},
   {key: "cast", header: 'Cast', render: (record) => (
     <>
-       <div className="px-3 py-2 text-md font-semibold text-emerald-900 ">
-           <span className="bg-green-500/50 p-1 rounded-xl">${record.totalCost}</span>
+       <div className="px-3 py-2 text-md font-semibold text-emerald-900 dark:text-emerald-400">
+           <span className="bg-green-500/50 p-1 rounded-xl dark:bg-green-900">${record.totalCost}</span>
        </div>
     </>
   )},
@@ -92,8 +91,8 @@ const columnsToday: Column<AppointmentProps>[] = [
  )},
  { key: "gender", header: "Gender", render: (app) => (
   <>
-    <span className={`text-gray-100 p-1 rounded-xl ${app.patientId.gender === "Male" ?
-             "bg-blue-700/80" : "bg-pink-700/80"}`}>
+    <span className={`p-1 rounded-xl ${app.patientId.gender === "Male" ?
+             "bg-blue-500/40" : "bg-pink-500/40"}`}>
        {app.patientId.gender}
     </span>
   </>
@@ -400,7 +399,7 @@ export function MedicalRecords() {
           </Modal>
 
               
-           <div className="min-h-full  py-8 px-10 mt-11 animate-[fadeInUp_0.4s_ease-out_forwards]">
+           <div className="min-h-screen  py-15 px-10 animate-[fadeInUp_0.4s_ease-out_forwards] dark:bg-gray-800 dark:text-gray-50">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
                     <div className="bg-blue-800/20 text-blue-700 p-2 rounded-md">
@@ -410,7 +409,7 @@ export function MedicalRecords() {
                        <h1 className="text-2xl font-semibold">
                         Medical Record
                        </h1>
-                      <p className="text-gray-700 text-md">Welcome to your medical records.</p>
+                      <p className="text-md">Welcome to your medical records.</p>
                    </div>
                 </div>
             </div>
@@ -466,15 +465,14 @@ export function MedicalRecords() {
                                   </div>
                                   <div className="flex items-center space-x-4">
                                       <button title="get today's appointments" onClick={() => handleGetMedicalRecords()}
-                                        className="bg-blue-700/70 text-gray-100 px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300 cursor-pointer
-                                        active:scale-90 font-semibold
-                                        ">
+                                        className={`bg-blue-700 text-gray-100 px-4 py-2 rounded-md hover:bg-blue-700/70 transition duration-300 
+                                        active:scale-90 font-semibold ${!isSwitch ? "opacity-100 cursor-pointer" : "opacity-40 cursor-not-allowed"}`}>
                                            Medical Records
                                       </button>
                                       <button title="get medical records" onClick={() => setIsSwitch(false)}
-                                        className="bg-blue-700/70 text-gray-100 px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300 cursor-pointer
-                                        active:scale-90 font-semibold
-                                        ">
+                                        className={`bg-blue-700 text-gray-100 px-4 py-2 rounded-md hover:bg-blue-700/70 transition duration-300
+                                        active:scale-90 font-semibold ${isSwitch ? "opacity-100 cursor-pointer" : "opacity-40 cursor-not-allowed"}
+                                        `}>
                                           Today Appointments
                                       </button>
                                   </div>
@@ -498,7 +496,7 @@ export function MedicalRecords() {
                                              keyExtractor={(app) => app._id}
                                              renderActions={(app) => (
                                                <button onClick={() => handleOpenModal(app)}
-                                               className="rounded-sm bg-blue-500/20 cursor-pointer hover:bg-blue-500/40 text-blue-600 text-lg p-1
+                                               className="rounded-sm bg-blue-500/20 cursor-pointer hover:bg-blue-500/40  text-lg p-1
                                                 hover:scale-95 transition-all duration-150 active:scale-95
                                                ">
                                                  <FontAwesomeIcon icon={faNotesMedical} />

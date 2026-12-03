@@ -19,8 +19,8 @@ export default function Layout() {
         <div className="flex flex-1 overflow-hidden">
               <Sidebar isOpen={sidebarOpen} onToggle={() => setSidebarOpen((open) => !open)} />
 
-              <main className={`min-w-0 flex-1 mb-25 mt-11 transition-[margin] duration-500 ${sidebarOpen ? "ml-[18%]" : "ml-0"}`}>
-                <div className="w-full max-w-none px-4 py-8">
+              <main className={`min-w-0 flex-1 mt-11 transition-[margin] duration-500 ${sidebarOpen ? "ml-[18%]" : "ml-0"}`}>
+                <div className="w-full max-w-none">
                   <Outlet />
                 </div>
               </main>

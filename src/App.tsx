@@ -1,6 +1,6 @@
 
 import { Navigate, Route, Routes } from 'react-router-dom'
-import './App.css'
+
 
 import Patients from './pages/Patients'
 import Doctors  from './pages/Employees'

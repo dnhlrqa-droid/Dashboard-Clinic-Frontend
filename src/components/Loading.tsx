@@ -32,20 +32,20 @@ export function LoadingTable() {
 export function PageSkeletonLoader() {
      return (
         <div className="flex  items-center w-full justify-center py-3">
-              <div className="w-[95%] min-h-100 rounded-xl overflow-hidden shadow shadow-gray-700/50 flex flex-col items-center py-3 px-2 space-y-4">
-                   <div className="w-[98%] h-10 bg-gray-600/20 rounded-sm animate-pulse"></div>
+              <div className="w-[95%] min-h-100 rounded-xl overflow-hidden shadow shadow-gray-700/50 dark:shadow-white flex flex-col items-center py-3 px-2 space-y-4">
+                   <div className="w-[98%] h-10 bg-gray-600/20 rounded-sm animate-pulse dark:bg-gray-200"></div>
                    {Array.from({length: 10}).map((_,i) => (
                          <div key={i} className="flex items-center space-x-1 w-full justify-center">
-                              <div className="w-30 h-10 bg-gray-600/20 rounded-sm animate-pulse"></div>
-                              <div className="w-30 h-10 bg-gray-600/20 rounded-sm animate-pulse"></div>
-                              <div className="w-30 h-10 bg-gray-600/20 rounded-sm animate-pulse"></div>
-                              <div className="w-30 h-10 bg-gray-600/20 rounded-sm animate-pulse"></div>
-                              <div className="w-30 h-10 bg-gray-600/20 rounded-sm animate-pulse"></div>
-                              <div className="w-30 h-10 bg-gray-600/20 rounded-sm animate-pulse"></div>
-                              <div className="w-30 h-10 bg-gray-600/20 rounded-sm animate-pulse"></div>
-                              <div className="w-30 h-10 bg-gray-600/20 rounded-sm animate-pulse"></div>
-                              <div className="w-30 h-10 bg-gray-600/20 rounded-sm animate-pulse"></div>
-                              <div className="w-30 h-10 bg-gray-600/20 rounded-sm animate-pulse"></div>
+                              <div className="w-30 h-10 bg-gray-600/20 dark:bg-gray-200 rounded-sm animate-pulse"></div>
+                              <div className="w-30 h-10 bg-gray-600/20 dark:bg-gray-200 rounded-sm animate-pulse"></div>
+                              <div className="w-30 h-10 bg-gray-600/20 dark:bg-gray-200 rounded-sm animate-pulse"></div>
+                              <div className="w-30 h-10 bg-gray-600/20 dark:bg-gray-200 rounded-sm animate-pulse"></div>
+                              <div className="w-30 h-10 bg-gray-600/20 dark:bg-gray-200 rounded-sm animate-pulse"></div>
+                              <div className="w-30 h-10 bg-gray-600/20 dark:bg-gray-200 rounded-sm animate-pulse"></div>
+                              <div className="w-30 h-10 bg-gray-600/20 dark:bg-gray-200 rounded-sm animate-pulse"></div>
+                              <div className="w-30 h-10 bg-gray-600/20 dark:bg-gray-200 rounded-sm animate-pulse"></div>
+                              <div className="w-30 h-10 bg-gray-600/20 dark:bg-gray-200 rounded-sm animate-pulse"></div>
+                              <div className="w-30 h-10 bg-gray-600/20 dark:bg-gray-200 rounded-sm animate-pulse"></div>
                          </div>
                    ))}
 
