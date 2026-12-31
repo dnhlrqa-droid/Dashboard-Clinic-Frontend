@@ -1,16 +1,12 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
 import type { PatientProps } from "../types/Types";
+import { baseQueryWithReauth } from "./baseQueryWithReauth";
 
 
 
 export const PatientAPI = createApi({
     reducerPath: "patient",
-    baseQuery: fetchBaseQuery({baseUrl: import.meta.env.VITE_API_BASE_URL,
-        credentials: 'include',
-        fetchFn: (input, init) => {
-            return fetch(input, { ...init, signal: AbortSignal.timeout(10000) });
-        }
-    }),
+    baseQuery:baseQueryWithReauth,
      tagTypes: ['patient'],
      endpoints: (build) => ({
         getPatientsAPI: build.query<PatientProps, {search?: string; page?: number} | void>({

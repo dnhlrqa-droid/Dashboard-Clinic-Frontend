@@ -18,7 +18,7 @@ export default function LayOutReceptionist() {
    return (
     <>
              <Navbar isOpen={sidebarOpen} />
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-1 overflow-hidden dark:bg-gray-800">
               <Sidebar isOpen={sidebarOpen} onToggle={() => setSidebarOpen((open) => !open)} />
 
               <main className={`min-w-0 flex-1 transition-[margin] duration-300 ${sidebarOpen ? "ml-[18%]" : "ml-0"}`}>

@@ -1,5 +1,6 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
 import type { TransactionProps, InvoicesProps, InvoicesPatientIdProps } from "../types/Types";
+import { baseQueryWithReauth } from "./baseQueryWithReauth";
 
 
 
@@ -9,12 +10,7 @@ import type { TransactionProps, InvoicesProps, InvoicesPatientIdProps } from "..
 
 export const Invoices = createApi({
     reducerPath: "invoices",
-    baseQuery: fetchBaseQuery({baseUrl: import.meta.env.VITE_API_BASE_URL,
-        credentials: "include",
-        fetchFn(input, init) {
-            return fetch(input, {...init, signal: AbortSignal.timeout(10000)})
-        },
-    }),
+    baseQuery: baseQueryWithReauth,
     tagTypes: ["invoces"],
     endpoints: (build) => ({
        getInvocesAPI: build.query<InvoicesProps, {search?: string, page?: number, paymentStatus?: string} | void>({

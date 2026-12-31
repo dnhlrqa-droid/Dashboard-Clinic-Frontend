@@ -43,7 +43,7 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
         >
             <FontAwesomeIcon icon={faBars} />
         </button>
-        <aside className={`fixed left-0 top-0 z-50 ${isOpen ? "w-[18%]" : "w-[0%]"} transition-all duration-300 overflow-hidden
+        <aside className={`fixed left-0 top-0 z-40 ${isOpen ? "w-[18%]" : "w-[0%]"} transition-all duration-300 overflow-hidden
          border-r-2 border-gray-100 dark:border-gray-50`}>
           <div className='  bg-gray-100 h-screen w-full overflow-hidden dark:bg-gray-800 dark:text-white text-gray-900'>
                <div className='relative border-b-2 border-gray-300 flex items-center justify-center space-x-4 p-1.5'>

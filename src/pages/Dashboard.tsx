@@ -156,8 +156,8 @@ if(!user)return;
                   <div></div>
               </div>
               {isError ? 
-                  <div>
-                     <div  className="px-4 py-10 text-center text-gray-700">
+                  <div className="h-screen">
+                     <div  className="px-4 py-10 text-center">
                          <h1 className="text-2xl">Network Error</h1>
                          <p className="text-lg">Make sure you are connected for the network.</p>
                          <button onClick={() => refetch()}

@@ -1,16 +1,12 @@
 // Need to use the React-specific entry point to allow generating React hooks
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import { createApi } from '@reduxjs/toolkit/query/react'
 import type { EmpluyeeData, EmpluyeeDataVerifySession } from '../types/Types';
+import { baseQueryWithReauth } from './baseQueryWithReauth';
 
 
 export const authApi = createApi({
   reducerPath: 'auth',
-  baseQuery: fetchBaseQuery({ baseUrl: import.meta.env.VITE_API_BASE_URL,
-    credentials: 'include',
-    fetchFn: (input, init) => {
-        return fetch(input, { ...init, signal: AbortSignal.timeout(15000) });
-    }
-   }),
+  baseQuery: baseQueryWithReauth,
    refetchOnReconnect: true,
    tagTypes: ['Auth', "Employee"],
   endpoints: (build) => ({
@@ -57,13 +53,16 @@ export const authApi = createApi({
         method: "PATCH",
         body: {id, newPassword}
       })
+    }),
+    logoutAPI: build.mutation<{ message: string; status: boolean }, void>({
+      query: () => "auth/logout",
     })
   }),
 })
 
 
 export const { useGetCurrentUserQuery, useLoginMutation, useGetEmployeeAPIQuery, useRegisterEmployeeAPIMutation,
-  useUpdateEmployeeAPIMutation, useToggleStatusEmployeeAPIMutation, useChangePasswordAPIMutation,
+  useUpdateEmployeeAPIMutation, useToggleStatusEmployeeAPIMutation, useChangePasswordAPIMutation, useLogoutAPIMutation,
  } = authApi
 
 

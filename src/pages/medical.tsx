@@ -246,13 +246,13 @@ export function MedicalRecords() {
                     <div className="flex items-center justify-end space-x-4 ">
                         <button type="button" onClick={handleCloseModal}
                            className="text-md shadow-sm shadow-gray-600 text-gray-800  py-1.5 px-3 cursor-pointer hover:bg-gray-600 rounded-sm 
-                          hover:text-white
+                          hover:text-white dark:text-gray-50 dark:shadow-gray-50
                         ">
                             Cancel
                         </button>
                               <button disabled={isLoadingCreate} onClick={() => handleCreateMedicalRecords()}
                                       type="button" className={` ${isLoadingCreate  ? "opacity-50 cursor-not-allowed" : "cursor-pointer opacity-100"}
-                                      text-sm text-white bg-gray-800 py-1.5 px-3  hover:bg-gray-600 rounded-sm`}>
+                                      text-sm text-white bg-gray-800 py-1.5 px-3  hover:bg-gray-600 rounded-sm shadow  dark:text-gray-50 dark:shadow-gray-50`}>
                                       {isLoadingCreate ? 
                                       <span><FontAwesomeIcon icon={faSpinner} spin /> create...</span>
                                       :
@@ -269,18 +269,18 @@ export function MedicalRecords() {
                                               <select value={medicalRecord?.treatmentStatus} 
                                               onChange={(e) => setMedicalRecord({ ...medicalRecord,  
                                                 treatmentStatus: e.target.value as "No-Action" | "In-Progress" | "Completed" })}
-                                                className="p-2 rounded-sm shadow-sm shadow-gray-600 w-full "
+                                                className="p-2 rounded-sm shadow-sm shadow-gray-600 w-full dark:shadow-gray-50"
                                                  name="treatmentStatus" id="treatmentStatus">
-                                                 <option value="">Treatment Status?</option>
-                                                 <option value="No-Action">No-Action</option>
-                                                 <option value="Completed">Completed</option>
-                                                 <option value="In-Progress">In-Progress</option>
+                                                 <option className="text-gray-800" value="">Treatment Status?</option>
+                                                 <option className="text-gray-800" value="No-Action">No-Action</option>
+                                                 <option className="text-gray-800" value="Completed">Completed</option>
+                                                 <option className="text-gray-800" value="In-Progress">In-Progress</option>
                                               </select>
                                          </label>
                                      </div>
                                      <div className="">
                                        {teethTreated.map((tooth, index) => (
-                                            <div key={index} className=" grid grid-cols-2 gap-3 shadow-sm shadow-gray-950 my-2 p-3 rounded-md">
+                                            <div key={index} className=" grid grid-cols-2 gap-3 shadow-sm shadow-gray-950 my-2 p-3 rounded-md dark:shadow-gray-50 ">
                                               <label htmlFor="toothNumber">
                                                  ToothNumber
                                                 <input
@@ -301,7 +301,7 @@ export function MedicalRecords() {
                                                         handleToothFieldChange(index, "toothNumber", num);
                                                       }
                                                     }}
-                                                  className="shadow-gray-800 shadow-sm rounded-sm p-1 w-full "
+                                                  className="shadow-gray-800 shadow-sm rounded-sm p-1 dark:shadow-gray-50 "
                                                 />
                                               </label>
                                               <label htmlFor="procedure">
@@ -310,14 +310,14 @@ export function MedicalRecords() {
                                                   name="procedure"
                                                   value={tooth.procedure}
                                                   onChange={(e) => handleToothFieldChange(index, "procedure", e.target.value)}
-                                                  className="shadow-gray-800 shadow-sm rounded-sm p-1 w-full "
+                                                  className="shadow-gray-800 shadow-sm rounded-sm p-1 w-full dark:shadow-gray-50 "
                                                 >
-                                                  <option value="">Procedure</option>
-                                                  <option value="Filling">Filling</option>
-                                                  <option value="Extraction">Extraction</option>
-                                                  <option value="Consultation">Consultation</option>
-                                                  <option value="Cleaning">Cleaning</option>
-                                                  <option value="Root-Canal-Session">Root-Canal-Session</option>
+                                                  <option className="text-gray-800" value="">Procedure</option>
+                                                  <option className="text-gray-800" value="Filling">Filling</option>
+                                                  <option className="text-gray-800" value="Extraction">Extraction</option>
+                                                  <option className="text-gray-800" value="Consultation">Consultation</option>
+                                                  <option className="text-gray-800" value="Cleaning">Cleaning</option>
+                                                  <option className="text-gray-800" value="Root-Canal-Session">Root-Canal-Session</option>
                                                 </select>
                                               </label>
                                               <label htmlFor="newToothCondition">
@@ -326,26 +326,35 @@ export function MedicalRecords() {
                                                   name="newToothCondition"
                                                   value={tooth.newToothCondition}
                                                   onChange={(e) => handleToothFieldChange(index, "newToothCondition", e.target.value)}
-                                                  className="shadow-gray-800 shadow-sm rounded-sm p-1 w-full "
+                                                  className="shadow-gray-800 shadow-sm rounded-sm p-1 w-full dark:shadow-gray-50 "
                                                 >
-                                                  <option value="">ToothCondition?</option>
-                                                  <option value="Healthy">Healthy</option>
-                                                  <option value="Caries">Caries</option>
-                                                  <option value="Filled">Filled</option>
-                                                  <option value="Missing">Missing</option>
-                                                  <option value="Crown">Crown</option>
-                                                  <option value="Root-Canal">Root-Canal</option>
+                                                  <option className="text-gray-800" value="">ToothCondition?</option>
+                                                  <option className="text-gray-800" value="Healthy">Healthy</option>
+                                                  <option className="text-gray-800" value="Caries">Caries</option>
+                                                  <option className="text-gray-800" value="Filled">Filled</option>
+                                                  <option className="text-gray-800" value="Missing">Missing</option>
+                                                  <option className="text-gray-800" value="Crown">Crown</option>
+                                                  <option className="text-gray-800" value="Root-Canal">Root-Canal</option>
                                                 </select>
                                               </label>
                                               <label htmlFor="Cost">
                                                 Cost
                                                 <input
                                                   name="Cost"
-                                                  type="number"
+                                                  type="text"
                                                   placeholder="Cost"
                                                   value={tooth.cost}
-                                                  onChange={(e) => handleToothFieldChange(index, "cost", Number(e.target.value))}
-                                                  className="shadow-gray-800 shadow-sm rounded-sm p-1 w-full"
+                                                  onChange={(e) => {
+                                                    const val = e.target.value;
+                                                    if(val === "") {
+                                                     return handleToothFieldChange(index, "cost", 0);
+                                                    }
+                                                    const num = Number(val);
+                                                    if(!isNaN(num) && num >= 0) {
+                                                      handleToothFieldChange(index, "cost", num);
+                                                    }
+                                                  }}
+                                                  className="shadow-gray-800 shadow-sm rounded-sm p-1 w-full dark:shadow-gray-50 "
                                                 />
                                               </label>
                                               {teethTreated.length > 1 && (
@@ -361,7 +370,7 @@ export function MedicalRecords() {
                                           ))}
                                           <div className="flex items-center justify-end">
                                             <button type="button" onClick={handleAddTooth}
-                                              className="text-md py-1 px-2 rounded-sm bg-blue-800/70 text-white my-3 transition-all duration-100 
+                                              className="text-md py-1 px-2 rounded-sm bg-blue-500 text-gray-50 my-3 transition-all duration-100 
                                                hover:bg-blue-600 active:scale-90 cursor-pointer
                                               "
                                              >Adding a tooth+
@@ -376,13 +385,13 @@ export function MedicalRecords() {
                                                      onChange={(e) => setMedicalRecord({ ...medicalRecord, nextSessionTimeframe: e.target.value as
                                                       'ASAP' | 'Within-1-Week' | 'Within-2-Weeks' | 'Within-1-Month' | 'Not-Required' 
                                                       })}
-                                                     name="SessionTimeframe" id="SessionTimeframe" className="p-2 rounded-sm shadow-sm shadow-gray-600 w-full ">
-                                                      <option  value="">SessionTimeframe?</option>
-                                                      <option value="ASAP">ASAP</option>
-                                                      <option value="Within-1-Week">Within-1-Week</option>
-                                                      <option value="Within-2-Weeks">Within-2-Weeks</option>
-                                                      <option value="Within-1-Month">Within-1-Month</option>
-                                                      <option value="Not-Required">Not-Required</option>
+                                                     name="SessionTimeframe" id="SessionTimeframe" className="dark:shadow-gray-50 p-2 rounded-sm shadow-sm shadow-gray-600 w-full ">
+                                                      <option className="text-gray-800" value="">SessionTimeframe?</option>
+                                                      <option className="text-gray-800" value="ASAP">ASAP</option>
+                                                      <option className="text-gray-800" value="Within-1-Week">Within-1-Week</option>
+                                                      <option className="text-gray-800" value="Within-2-Weeks">Within-2-Weeks</option>
+                                                      <option className="text-gray-800" value="Within-1-Month">Within-1-Month</option>
+                                                      <option className="text-gray-800" value="Not-Required">Not-Required</option>
                                                   </select>
                                           </label>
                                      </div>
@@ -391,7 +400,7 @@ export function MedicalRecords() {
                                                 Notes
                                                   <input value={medicalRecord?.notes} 
                                                   onChange={(e) => setMedicalRecord({ ...medicalRecord, notes: e.target.value })}
-                                                    className="p-2 rounded-sm shadow-sm shadow-gray-600 w-full outline-gray-300 outline-1 focus:outline-gray-500"
+                                                    className=" dark:shadow-gray-50 p-2 rounded-sm shadow-sm shadow-gray-600 w-full outline-gray-300 outline-1 focus:outline-gray-500"
                                                   type="text" id="otherNotes" placeholder="other notes" required/>
                                               </label>
                                           </div>
@@ -402,7 +411,7 @@ export function MedicalRecords() {
            <div className="min-h-screen  py-15 px-10 animate-[fadeInUp_0.4s_ease-out_forwards] dark:bg-gray-800 dark:text-gray-50">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <div className="bg-blue-800/20 text-blue-700 p-2 rounded-md">
+                    <div className="bg-blue-800/20 text-blue-700 p-2 rounded-md dark:bg-gray-100">
                       <FontAwesomeIcon className="text-2xl" icon={faStethoscope} />
                     </div>
                    <div >
@@ -426,8 +435,8 @@ export function MedicalRecords() {
 
 
               {isErrorAppointmentToday ? 
-                      <div>
-                        <div  className="px-4 py-10 text-center text-gray-700">
+                      <div className="h-screen">
+                        <div  className="px-4 py-10 text-center">
                            <h1 className="text-2xl">Network Error</h1>
                          <p className="text-lg">Make sure you are connected for the network.</p>
                              <button onClick={() => refetchAppointmentToday()}

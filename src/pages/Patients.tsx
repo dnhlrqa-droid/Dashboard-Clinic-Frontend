@@ -352,7 +352,8 @@ export default function Patients() {
                           style={{ animationDelay: "0ms" }}
                         >
                           <div className="flex items-center gap-3">
-                              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-800/30 text-blue-500 shadow-sm">
+                              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-800/30 text-blue-500 shadow-sm
+                              dark:bg-gray-100">
                                 <FontAwesomeIcon className="text-xl" icon={faUserDoctor} />
                               </div>
                               <div>
@@ -372,7 +373,7 @@ export default function Patients() {
                 </div>
 
                    {isError ? 
-                                  <div>
+                                  <div className="h-screen">
                                      <div  className="px-4 py-10 text-center">
                                          <h1 className="text-2xl">Network Error</h1>
                                          <p className="text-lg">Make sure you are connected for the network.</p>
