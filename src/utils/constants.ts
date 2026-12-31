@@ -40,7 +40,7 @@ export const MESSAGES = {
   ERROR_SERVER: 'Server Error',
   ERROR_UNEXPECTED: 'An unexpected error occurred',
   ERROR_ENTER_INPUTS: 'Please enter the inputs!',
-  
+  ERROR_SESSION_EXPIRED: 'Your session has expired. Please log in again.',
 
   CONFIRM_DELETE_PRODUCT: 'Are you sure you want to delete this patient?',
   CONFIRM_DELETE_EMPLOYEE: 'Are you sure you want to delete this employee?',

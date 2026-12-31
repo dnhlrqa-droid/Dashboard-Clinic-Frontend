@@ -241,14 +241,14 @@ export default function Doctors() {
                     footer={
                         <div className="flex items-center justify-end space-x-4 ">
                             <button type="button" onClick={handleCloseModalChangePassword}
-                              className="text-md shadow-sm shadow-gray-600 text-gray-800  py-1.5 px-3 cursor-pointer hover:bg-gray-600 rounded-sm 
-                              hover:text-white
+                              className="text-md shadow-sm shadow-gray-600  py-1.5 px-3 cursor-pointer hover:bg-gray-600 rounded-sm 
+                              hover:text-white dark:bg-text-50 dark:shadow-gray-50
                             ">
                                 Cancel
                             </button>
                                 <button disabled={isLoadingCheckPassword} onClick={() => handleChangePassword()}
                                   type="button" className={` ${isLoadingCheckPassword ? "opacity-50 cursor-not-allowed" : "cursor-pointer opacity-100"}
-                                  text-sm text-white bg-gray-800 py-1.5 px-3  hover:bg-gray-600 rounded-sm`}>
+                                  text-sm text-white bg-gray-800 py-1.5 px-3  hover:bg-gray-600 rounded-sm shadow  dark:bg-text-50 dark:shadow-gray-50`}>
                                   {isLoadingCheckPassword ? 
                                   <span><FontAwesomeIcon icon={faSpinner} spin /> updated...</span>
                                   :
@@ -290,15 +290,15 @@ export default function Doctors() {
                     footer={
                         <div className="flex items-center justify-end space-x-4 ">
                             <button type="button" onClick={handleCloseModal}
-                              className="text-md shadow-sm shadow-gray-600 text-gray-800  py-1.5 px-3 cursor-pointer hover:bg-gray-600 rounded-sm 
-                              hover:text-white
+                              className="text-md shadow-sm shadow-gray-600  py-1.5 px-3 cursor-pointer hover:bg-gray-600 rounded-sm 
+                              hover:text-white dark:bg-text-50 dark:shadow-gray-50
                             ">
                                 Cancel
                             </button>
                              {toggleButton ?
                                 <button disabled={registerIsLoading || isError} onClick={() => handleCreateEmployee()}
                                   type="button" className={` ${registerIsLoading  || isError ? "opacity-50 cursor-not-allowed" : "cursor-pointer opacity-100"}
-                                  text-sm text-white bg-gray-800 py-1.5 px-3  hover:bg-gray-600 rounded-sm`}>
+                                  text-sm text-white bg-gray-800 py-1.5 px-3  hover:bg-gray-600 rounded-sm shadow  dark:bg-text-50 dark:shadow-gray-50`}>
                                   {registerIsLoading ? 
                                   <span><FontAwesomeIcon icon={faSpinner} spin /> create...</span>
                                   :
@@ -308,7 +308,7 @@ export default function Doctors() {
                                   :
                                 <button disabled={registerIsLoading || isError} onClick={() => handleUpdateEmployee(createEmployee._id || "")}
                                   type="button" className={` ${registerIsLoading  || isError ? "opacity-50 cursor-not-allowed" : "cursor-pointer opacity-100"}
-                                  text-sm text-white bg-gray-800 py-1.5 px-3  hover:bg-gray-600 rounded-sm`}>
+                                  text-sm text-white bg-gray-800 py-1.5 px-3  hover:bg-gray-600 rounded-sm shadow  dark:bg-text-50 dark:shadow-gray-50`}>
                                   {registerIsLoading ? 
                                   <span><FontAwesomeIcon icon={faSpinner} spin /> updated...</span>
                                   :
@@ -413,8 +413,8 @@ export default function Doctors() {
         </div>
 
               {isError ? 
-                           <div>
-                              <div  className="px-4 py-10 text-center text-gray-700">
+                           <div className="h-screen">
+                              <div  className="px-4 py-10 text-center">
                                   <h1 className="text-2xl">Network Error</h1>
                                   <p className="text-lg">Make sure you are connected for the network.</p>
                                   <button onClick={() => refetch()}

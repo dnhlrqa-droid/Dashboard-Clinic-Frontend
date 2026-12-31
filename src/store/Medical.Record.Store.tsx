@@ -1,17 +1,12 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
 import type { MedicalRecordData } from "../types/Types";
+import { baseQueryWithReauth } from "./baseQueryWithReauth";
 
 
 
 export const MedicalRecordStore = createApi({
   reducerPath: "medicalRecord",
-  baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_API_BASE_URL,
-    credentials: "include",
-    fetchFn: (input, init) => {
-        return fetch(input, { ...init, signal: AbortSignal.timeout(10000)});
-    }
-  }),
+  baseQuery: baseQueryWithReauth,
    tagTypes: ["medicalRecord"],
     endpoints: (build) => ({
         getMedicalRecordAPI: build.query<MedicalRecordData, {page: number, search: string} | void>({

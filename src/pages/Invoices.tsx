@@ -198,9 +198,9 @@ export function InvoicesPage() {
                         <select value={transaction.paymentMethod} onChange={(e) => setTransaction({...transaction, paymentMethod: e.target.value})}
                             className="p-2 rounded-sm shadow-sm shadow-gray-600 w-full "
                                 name="paymentMethod" id="paymentMethod">
-                                <option value="">Method?</option>
-                                <option value="Cash">Cash</option>
-                                <option value="Card">Card</option>
+                                <option className="text-gray-800" value="">Method?</option>
+                                <option className="text-gray-800" value="Cash">Cash</option>
+                                <option className="text-gray-800" value="Card">Card</option>
                         </select>
                     </label>
                     </div>
@@ -215,7 +215,7 @@ export function InvoicesPage() {
 
           <div className="min-h-full px-6 py-15 animate-[fadeInUp_0.35s_ease-out_forwards] dark:bg-gray-800 dark:text-gray-50">
                <div className="flex items-center  px-5">
-                <div className="bg-blue-800/20 text-blue-700 p-2 rounded-md">
+                <div className="bg-blue-800/20 text-blue-700 p-2 rounded-md dark:bg-gray-100">
                      <FontAwesomeIcon className="text-2xl" icon={faCreditCard} />
                </div>
                 <div className="ml-2">
@@ -235,8 +235,8 @@ export function InvoicesPage() {
                </div>
             
                          {isError ? 
-                                  <div>
-                                     <div  className="px-4 py-10 text-center text-gray-700">
+                                  <div className="h-screen">
+                                     <div  className="px-4 py-10 text-center">
                                          <h1 className="text-2xl">Network Error</h1>
                                          <p className="text-lg">Make sure you are connected for the network.</p>
                                          <button onClick={() => refetch()}

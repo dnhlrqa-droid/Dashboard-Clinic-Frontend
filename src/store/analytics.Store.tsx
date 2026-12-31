@@ -1,5 +1,6 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
 import{ type AnalyticsResponseData, type analyitcs } from "../types/Types";
+import { baseQueryWithReauth } from "./baseQueryWithReauth";
 
 
 
@@ -9,12 +10,8 @@ import{ type AnalyticsResponseData, type analyitcs } from "../types/Types";
 
 export const analytics = createApi({
     reducerPath: "analytics",
-    baseQuery: fetchBaseQuery({baseUrl: import.meta.env.VITE_API_BASE_URL,
-        credentials: "include",
-        fetchFn: (input, init) => {
-            return fetch(input, { ...init, signal: AbortSignal.timeout(10000) });
-        }
-    }), tagTypes: ["analytics"],
+    baseQuery: baseQueryWithReauth
+    , tagTypes: ["analytics"],
     endpoints: (build) => ({
         analyticsAPI: build.query<analyitcs, {year: number, month: number, day: number, range: string} | void>({
             query: (params) => { 

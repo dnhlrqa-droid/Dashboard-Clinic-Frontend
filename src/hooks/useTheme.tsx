@@ -18,3 +18,11 @@ export const useTheme = () => {
    const toggle = () => setTheme(t => t === "dark" ? "light" : "dark");
    return {toggle, theme};
 };
+
+
+export const useDropdown = () => {
+   const [isOpen, setIsOpen] = useState(false);
+   const toggle = () => setIsOpen(!isOpen);
+
+   return {isOpen, toggle};
+}
